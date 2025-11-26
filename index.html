@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title id="pageTitle">noScience — WBSSC Group C & D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="professional-landing texture-none" id="landingPage">
+            <div class="professional-header">
+                <div class="logo-section">
+                    <div>
+                        <div class="institute-name">noScience</div>
+                        <div class="institute-tagline">WBSSC Group C & D Mock Test Platform</div>
+                    </div>
+                </div>
+                <div class="visitor-counter">Visitors: <span id="visitorCount">0</span></div>
+            </div>
+
+            <div class="main-content">
+                <div class="welcome-section">
+                    <div class="welcome-title">Welcome to Mock Test Platform</div>
+                    <div class="welcome-text">
+                        Prepare for your WBSSC Group C & D examinations with our comprehensive mock test series. 
+                        Track your progress, identify weak areas, and improve your performance.
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <div class="feature-title">Performance Analytics</div>
+                            <div class="feature-desc">Detailed analysis of your test performance</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⏱️</div>
+                            <div class="feature-title">Timed Tests</div>
+                            <div class="feature-desc">Simulate real exam conditions</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📚</div>
+                            <div class="feature-title">Study Materials</div>
+                            <div class="feature-desc">Access to curated study resources</div>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📈</div>
+                            <div class="feature-title">Progress Tracking</div>
+                            <div class="feature-desc">Monitor your improvement over time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notice-board">
+                    <div class="notice-header">
+                        <div class="notice-title">Important Notices</div>
+                        <div class="notice-badge">New</div>
+                    </div>
+                    <div class="notice-list">
+                        <div class="notice-item">
+                            <div class="notice-date">Today</div>
+                            <div class="notice-text">New mock test series added for Mathematics</div>
+                            <div class="notice-type">Update</div>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-date">Yesterday</div>
+                            <div class="notice-text">System maintenance scheduled for Sunday</div>
+                            <div class="notice-type">Maintenance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="materials-section">
+                <div class="materials-header">
+                    <div class="materials-title">Study Materials</div>
+                </div>
+                <div class="materials-grid">
+                    <div class="material-card">
+                        <div class="material-icon">📘</div>
+                        <div class="material-name">Mathematics</div>
+                        <div class="material-desc">Formulas and practice questions</div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                    <div class="material-card">
+                        <div class="material-icon">📗</div>
+                        <div class="material-name">General Knowledge</div>
+                        <div class="material-desc">Current affairs and static GK</div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                    <div class="material-card">
+                        <div class="material-icon">📙</div>
+                        <div class="material-name">Reasoning</div>
+                        <div class="material-desc">Logical and analytical reasoning</div>
+                        <button class="download-btn">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="whatsapp-section">
+                <div class="whatsapp-header">
+                    <div class="whatsapp-logo">📱</div>
+                    <div class="whatsapp-title">Phone Verification Required</div>
+                </div>
+                <div class="whatsapp-content">
+                    <div class="whatsapp-message">Enter your phone number to start the mock test</div>
+                    <input type="tel" id="phoneInput" placeholder="Enter 10-digit phone number" maxlength="10" class="phone-input">
+                    <button class="whatsapp-button" onclick="verifyPhone()">Verify & Start Test</button>
+                    <div id="phoneError" class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="showTestPanel()">Start Mock Test</button>
+                <button class="action-btn secondary" onclick="showResults()">View Results</button>
+                <button class="action-btn admin" onclick="showAdminPanel()">Admin Panel</button>
+            </div>
+        </div>
+
+        <!-- Test Interface (Initially Hidden) -->
+        <div class="app-wrap" id="testPanel" style="display: none;">
+            <div class="card">
+                <div class="row">
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                <div class="question-box">
+                    <div id="questionText">Questions will appear here after phone verification</div>
+                    <div id="optionsContainer"></div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-green" onclick="nextQuestion()">Next</button>
+                    <button class="btn btn-mark" onclick="markForReview()">Mark for Review</button>
+                    <button class="btn btn-ghost" onclick="clearResponse()">Clear Response</button>
+                    <button class="btn btn-red" onclick="endTest()">End Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel (Initially Hidden) -->
+        <div class="app-wrap" id="adminPanel" style="display: none;">
+            <div class="card">
+                <h2>Admin Panel - Phone Number Management</h2>
+                <div class="admin-section">
+                    <h3>Block Phone Number</h3>
+                    <input type="tel" id="blockPhoneInput" placeholder="Enter phone number to block" maxlength="10">
+                    <button class="btn btn-red" onclick="blockPhoneNumber()">Block Number</button>
+                </div>
+                <div class="admin-section">
+                    <h3>Unblock Phone Number</h3>
+                    <input type="tel" id="unblockPhoneInput" placeholder="Enter phone number to unblock" maxlength="10">
+                    <button class="btn btn-green" onclick="unblockPhoneNumber()">Unblock Number</button>
+                </div>
+                <div class="admin-section">
+                    <h3>Blocked Numbers List</h3>
+                    <div id="blockedNumbersList" class="blocked-list"></div>
+                </div>
+                <button class="btn btn-black" onclick="showLandingPage()">Back to Main</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBhS8pCoAvkrf82_g09rvxeM3KKIknO-mg",
+    authDomain: "noscience-c1802.firebaseapp.com",
+    projectId: "noscience-c1802",
+    storageBucket: "noscience-c1802.firebasestorage.app",
+    messagingSenderId: "716408631000",
+    appId: "1:716408631000:web:c00fe57b6758519a6f31ad",
+    measurementId: "G-37PSCS6ZBE"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
